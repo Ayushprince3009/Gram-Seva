@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gram Seva Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Gram Seva Portal home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M8 22 24 9l16 13v18a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V22Z" fill="currentColor" opacity=".18"/>
+            <path d="M24 9 6 24l2.8 3.2L24 14.5l15.2 12.7L42 24 24 9Z" fill="currentColor"/>
+            <path d="M17 43V27h14v16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Gram Seva</strong>
+          <small>Village Panchayat Portal</small>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links" data-nav-links>
+        <a href="#services">Services</a>
+        <a href="#apply">Apply</a>
+        <a href="#track">Track</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Digital Panchayat Services</p>
+          <h1>Apply for local documents and follow every step online.</h1>
+          <p class="hero-text">
+            Submit village certificate requests, get a reference number instantly,
+            and track verification, approval, and delivery from one simple portal.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#apply">
+              <span aria-hidden="true">+</span>
+              New Application
+            </a>
+            <a class="btn secondary" href="#track">
+              <span aria-hidden="true">⌕</span>
+              Track Status
+            </a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Portal highlights">
+          <div class="village-scene" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="hill hill-one"></div>
+            <div class="hill hill-two"></div>
+            <div class="office">
+              <div class="roof"></div>
+              <div class="building">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="tree tree-left"></div>
+            <div class="tree tree-right"></div>
+          </div>
+          <div class="quick-stats">
+            <div>
+              <strong>14</strong>
+              <span>Avg. days saved</span>
+            </div>
+            <div>
+              <strong>24/7</strong>
+              <span>Status access</span>
+            </div>
+            <div>
+              <strong>8</strong>
+              <span>Document types</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">Citizen Services</p>
+        <h2>Common applications</h2>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="section split-section" id="apply">
+      <div class="section-heading sticky-heading">
+        <p class="eyebrow">Apply Online</p>
+        <h2>Document request form</h2>
+        <p>Fill the details below. The portal creates a local demo application number and stores it on this browser for tracking.</p>
+      </div>
+
+      <form class="form-panel" id="applicationForm">
+        <div class="form-grid">
+          <label>
+            Applicant name
+            <input type="text" id="applicantName" name="applicantName" placeholder="Enter full name" required>
+          </label>
+          <label>
+            Mobile number
+            <input type="tel" id="mobile" name="mobile" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+          </label>
+          <label>
+            Ward / village area
+            <select id="ward" name="ward" required>
+              <option value="">Select ward</option>
+              <option>Ward 1 - Main Village</option>
+              <option>Ward 2 - School Road</option>
+              <option>Ward 3 - Lake Side</option>
+              <option>Ward 4 - Market Area</option>
+              <option>Ward 5 - Farm Hamlet</option>
+            </select>
+          </label>
+          <label>
+            Document type
+            <select id="documentType" name="documentType" required></select>
+          </label>
+          <label class="full">
+            Address
+            <textarea id="address" name="address" rows="3" placeholder="House number, street, village, post" required></textarea>
+          </label>
+          <label class="full">
+            Purpose
+            <textarea id="purpose" name="purpose" rows="3" placeholder="Why do you need this document?" required></textarea>
+          </label>
+        </div>
+
+        <div class="upload-box">
+          <input type="file" id="supportFile" name="supportFile" accept=".pdf,.jpg,.jpeg,.png">
+          <div>
+            <strong>Attach supporting proof</strong>
+            <span id="fileName">PDF, JPG, or PNG up to local browser limits</span>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="declaration" required>
+          <span>I confirm the information is correct and I agree to verification by the Gram Panchayat office.</span>
+        </label>
+
+        <button class="btn primary submit-btn" type="submit">
+          <span aria-hidden="true">✓</span>
+          Submit Application
+        </button>
+      </form>
+    </section>
+
+    <section class="section split-section alt" id="track">
+      <div class="section-heading sticky-heading">
+        <p class="eyebrow">Track Work</p>
+        <h2>Application progress</h2>
+        <p>Enter an application number such as <strong>GP-2026-1042</strong> or use a request generated from this page.</p>
+      </div>
+
+      <div class="tracker-panel">
+        <form class="track-form" id="trackForm">
+          <label for="trackId">Application ID</label>
+          <div class="track-input-row">
+            <input type="text" id="trackId" placeholder="GP-2026-1042" required>
+            <button class="btn secondary" type="submit">Track</button>
+          </div>
+        </form>
+        <div id="trackResult" class="track-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section compact" id="contact">
+      <div class="contact-band">
+        <div>
+          <p class="eyebrow">Need Help?</p>
+          <h2>Panchayat office support</h2>
+          <p>Visit the Citizen Service Counter with your application ID for document verification, correction, or urgent requests.</p>
+        </div>
+        <div class="contact-list">
+          <a href="tel:+911234567890">+91 12345 67890</a>
+          <a href="mailto:office@gramseva.local">office@gramseva.local</a>
+          <span>Open: Mon-Sat, 10:00 AM - 5:00 PM</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
